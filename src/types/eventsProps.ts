@@ -15,6 +15,16 @@ export interface EventDataProps {
   favorite?: boolean;
 }
 
+export interface EventFormValues {
+  title: string;
+  description: string;
+  publicationDate: string;
+  eventDate?: EventDataProps["eventDate"];
+  registration: boolean;
+  tags: string;
+  file?: FileList;
+}
+
 export interface EventsListProps {
   eventsData?: EventDataProps[];
   mainPage?: boolean;

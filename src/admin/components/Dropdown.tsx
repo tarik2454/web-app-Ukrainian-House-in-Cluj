@@ -5,7 +5,7 @@ import { twMerge } from "tailwind-merge";
 import { Controller, FieldErrors, Control } from "react-hook-form";
 
 import tagColors from "../../constants/tag-colors";
-import { EventDataProps } from "../../types/eventsProps";
+import { EventFormValues } from "../../types/eventsProps";
 
 interface Option {
   value: string;
@@ -14,11 +14,11 @@ interface Option {
 
 interface DropdownProps {
   id?: string;
-  name: keyof EventDataProps;
+  name: "tags";
   labelText?: string;
   stylesLabel?: string;
-  control: Control<EventDataProps>;
-  errors: FieldErrors<EventDataProps>;
+  control: Control<EventFormValues>;
+  errors: FieldErrors<EventFormValues>;
   validation?: object;
   onChange?: (value: SingleValue<Option>) => void;
   placeholderText?: string;

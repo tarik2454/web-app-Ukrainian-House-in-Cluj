@@ -3,7 +3,7 @@ import { SubmitHandler, useForm } from "react-hook-form";
 
 import AdminFormItem from "../components/AdminFormItem";
 import Dropdown from "../components/Dropdown";
-import { EventDataProps } from "../../types/eventsProps";
+import { EventFormValues } from "../../types/eventsProps";
 import PageTitle from "../../shared/components/PageTitle";
 import Button from "../../shared/components/Button";
 
@@ -19,7 +19,7 @@ export default function CreateEvent() {
     formState: { isSubmitSuccessful, errors },
     control,
     setValue,
-  } = useForm<EventDataProps>({
+  } = useForm<EventFormValues>({
     defaultValues: {
       publicationDate: "",
       title: "",
@@ -66,7 +66,7 @@ export default function CreateEvent() {
     }
   };
 
-  const onSubmit: SubmitHandler<EventDataProps> = (data) => {
+  const onSubmit: SubmitHandler<EventFormValues> = (data) => {
     if (fileError) return;
 
     const formData = new FormData();

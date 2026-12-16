@@ -1,8 +1,10 @@
 import { twMerge } from "tailwind-merge";
 
+import { useApiCollection } from "../../../api";
 import eventsData from "../../../shared/data/events-data";
 import Pagination from "../../../shared/components/Pagination";
 import EventsCard from "./EventsCard";
+import { EventDataProps } from "../../../types/eventsProps";
 
 interface EventsProps {
   mainPage?: boolean;
@@ -15,9 +17,10 @@ export default function EventsList({
   detailsPage,
   selectedTag,
 }: EventsProps) {
+  const events = useApiCollection<EventDataProps>("events", eventsData);
   const filteredEvents = selectedTag
-    ? eventsData.filter((event) => event.tags.includes(selectedTag))
-    : eventsData;
+    ? events.filter((event) => event.tags.includes(selectedTag))
+    : events;
 
   const itemsPerPage = 12;
   const startIndex = detailsPage ? 0 : 1;
@@ -25,7 +28,7 @@ export default function EventsList({
 
   const slicedEvents = filteredEvents.slice(startIndex, endIndex);
 
-  const renderItemLi = (item: (typeof eventsData)[number]) => (
+  const renderItemLi = (item: EventDataProps) => (
     <li key={item.id} className="flex">
       <EventsCard
         product={item}
